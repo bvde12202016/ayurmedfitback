@@ -1,0 +1,227 @@
+.navi nav{
+    width:100%;
+    height: 90px;
+    background-color: rgba(0,0,0,0.5);
+    overflow: hidden;
+    
+   
+    
+}
+
+
+.navi nav ul{
+    list-style-type: none;
+    
+    text-decoration: none;
+}
+.navi nav  ul li{
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 20px;
+}
+ 
+.navi nav ul li a{
+    text-decoration: none;
+    padding: 0px 20px;
+    text-align: center;
+    color: #fff;
+    display: block;
+    font-weight: 700;
+
+}
+
+
+.mv_footer_wrapper {
+    float: left;
+    width: 100%;
+	background-color:#313131;
+}
+.mv_footer_logo {
+    float: left;
+    width: 100%;
+    padding-bottom: 30px;
+}
+.mv_footer_social_link {
+    float: left;
+    width: 100%;
+}
+.mv_footer_social_link ul {
+    display: flex;
+    position: absolute;
+    padding: 0;
+    margin: 20px -10px 0px;
+}
+.mv_footer_social_link ul li {
+  list-style: none;
+}
+.mv_footer_social_link ul li a {
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    background-color: #ff6d00;
+    text-align: center;
+    margin: 0 5px;
+    display: block;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.mv_footer_social_link ul li a .icon {
+	position: relative;
+    color: #ffffff;
+    z-index: 3;
+    font-size: 16px;
+	-webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+.mv_footer_social_link ul li a:hover .icon {
+  color: #fff;
+  transform: rotateY(360deg);
+}
+
+.mv_footer_social_link ul li a:before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f00;
+  z-index: 2;
+  -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+
+.mv_footer_social_link ul li a:hover:before {
+  top: 0;
+}
+
+.mv_footer_social_link ul li:nth-child(1) a:before{
+  background: #3b5999;
+}
+
+.mv_footer_social_link ul li:nth-child(2) a:before{
+  background: #55acee;
+}
+
+.mv_footer_social_link ul li:nth-child(3) a:before {
+  background: #0077b5;
+}
+
+.mv_footer_social_link ul li:nth-child(4) a:before {
+  background: #dd4b39;
+}
+
+.mv_footerdiv,.mv_footerdiv1 {
+    float: left;
+    width: 100%;
+    padding: 80px 0 95px;
+}
+.mv_footerdiv h3 {
+    float: left;
+    width: 100%;
+    margin: 0;
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: capitalize;
+}
+.mv_footerdiv h3:after {
+    background: #ff6d00;
+    position: absolute;
+    content: "";
+    left: 0px;
+    bottom: 2px;
+    width: 20px;
+    height: 1px;
+    background-color: #ff6d00;
+}
+.mv_footerdiv h3:before {
+    position: absolute;
+    content: "";
+    left: 0px;
+    bottom: 0px;
+    width: 30px;
+    height: 1px;
+    background-color: #ff6d00;
+}
+.mv_footerdiv p,.mv_footerdiv1 p {
+    float: left;
+    width: 100%;
+    color: #fefefe;
+    margin: 0;
+}
+.mv_footerdiv ul {
+    float: left;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+.mv_footerdiv ul li {
+    float: left;
+    width: 100%;
+    list-style: none;
+    padding-bottom: 5px;
+}
+.mv_footerdiv ul li a {
+    float: left;
+    width: 100%;
+    color: #fefefe;
+    text-decoration: none;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+.mv_footerdiv ul li:hover a {
+    color: #ff6d00;
+}
+.mv_footerdiv p i, .mv_footerdiv ul li a i {
+    margin-right: 10px;
+}
+.mv_copyright {
+    float: left;
+    width: 100%;
+    padding: 25px 0;
+    border-top: 1px solid rgba(254, 254, 254, 0.1);
+    text-align: center;
+}
+.mv_copyright p {
+    float: left;
+    width: 100%;
+    margin: 0;
+    color: #fefefe;
+}
+.mv_copyright p a {
+    color: #ff6d00;
+    text-decoration: none;
+}
+  
+.text .hf{
+    background-image: url("../images/black.jpg");
+    width: 100%;
+	padding-top: 100px;
+    padding-bottom: 40px;
+    color: white;
+    font-size: 50px;
+}
+.privacy .strip{
+    width: 100%;
+    height: 50px;
+    font-size: 25px;
+    background-color:rgb(126, 121, 121);
+     color: white;
+}
+.privacy p{
+    word-spacing: 5px;
+}

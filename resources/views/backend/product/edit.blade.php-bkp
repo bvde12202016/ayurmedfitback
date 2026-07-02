@@ -1,0 +1,481 @@
+@extends('backend.layouts.master')
+
+@section('main-content')
+ <style type="text/css">
+	.list-group{
+		width:100%;
+	}
+.gallery-area {
+        margin-top: 31px;
+        margin-bottom: 0px;
+}
+    .gallery
+    {
+        display: inline-block;
+        margin-top: 20px;
+    }
+    .close-icon{
+    	border-radius: 50%;
+        position: absolute;
+        right: 5px;
+        top: -10px;
+        padding: 5px 8px;
+    }
+    .form-image-upload{
+        background: #e8e8e8 none repeat scroll 0 0;
+        padding: 15px;
+    }
+    </style>
+<div class="card">
+	
+<div class="card-body">
+<div class="gallery-area">
+
+
+   <h5 class="card-header">Gallery</h5>
+    <form action="{{ route('admin.gallery.store') }}" class="form-image-upload" method="POST" enctype="multipart/form-data">
+
+
+        {!! csrf_field() !!}
+
+
+        
+
+        @if ($message = Session::get('success'))
+        <div class="alert alert-success alert-block">
+            <button type="button" class="close" data-dismiss="alert">×</button>
+                <strong>{{ $message }}</strong>
+        </div>
+        @endif
+
+		<input type="hidden" name="product_id" value="{{ $product->id}}">
+        <div class="row">
+            <div class="col-md-5">
+                <strong>Title:</strong>
+                <input type="text" name="title" class="form-control" placeholder="Title">
+            </div>
+            <div class="col-md-5">
+                <strong>Image:</strong>
+                <input type="file" name="image" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <br/>
+                <button type="submit" class="btn btn-success">Upload</button>
+            </div>
+        </div>
+
+
+    </form> 
+
+
+    <div class="row">
+    <div class='list-group gallery'>
+
+
+            @if($images->count())
+                @foreach($images as $image)
+                <div class='col-sm-4 col-xs-6 col-md-3 col-lg-3'>
+                    <a class="thumbnail fancybox" rel="ligthbox" href="{{ asset('/images/product/gallery/')}}/{{ $image->image }}">
+                        <img class="img-responsive" alt="" src="{{ asset('/images/product/gallery/')}}/{{ $image->image }}" />
+                        <div class='text-center'>
+                            <small class='text-muted'>{{ $image->title }}</small>
+                        </div> <!-- text-center / end -->
+                    </a>
+                    <form action="{{ url('admin/gallery/destroy',$image->id) }}" method="POST">
+                    <input type="hidden" name="_method" value="delete">
+					
+                    
+                    {!! csrf_field() !!}
+					@method('delete')
+                    <button type="submit" class="close-icon btn btn-danger"><i class="glyphicon glyphicon-remove"></i></button>
+                    </form>
+                </div> <!-- col-6 / end -->
+                @endforeach
+            @endif
+
+
+        </div> <!-- list-group / end -->
+    </div> <!-- row / end -->
+</div> <!-- container / end -->
+</div>
+<div class="card-body">
+		<form action="{{ route('admin.product_variant.store') }}" method="POST" enctype="multipart/form-data">
+		<div class="form-group">
+		
+          <label  class="col-form-label">Color And Quantity</label>
+		  
+		  
+		  @csrf
+		  <input type="hidden" name="product_id" value="{{ $product->id}}">
+		  <div class="row" id="add_more_color">
+		  <div class="col-lg-4">
+		  <select name="color_variant_id"  class="form-control">
+              <option value="">--Select any color--</option>
+              @foreach($colors as $key=>$color)
+                  <option id="color" value='{{$color->id}}'>{{$color->color_name}}</option>
+              @endforeach
+          </select>
+		  
+        </div>
+		<div class="col-lg-3">
+		<input type="text" name="quantity" value="" class="form-control" placeholder="Enter quantity">
+		</div>
+		<div class="col-lg-3">
+		 @if($images->count())
+		<select  class="form-control" name="image_id">
+		
+                @foreach($images as $image)
+				<option  value="{{ $image->id}}">{{ $image->title}}</option>
+			@endforeach
+         
+		</select>
+		@endif
+		</div>
+		
+		 <div class="col-lg-2">
+               
+                <button type="submit" name="submit"class="btn btn-success">submit</button>
+         </div>
+        </div>
+		
+        </div>
+		</form>
+		
+		
+		<div class="row">
+    <div class='list-group '>
+
+
+   @if($selected_colors->count())
+                
+   <div class='col-sm-12 col-xs-12 col-md-12 col-lg-12'>
+       <table class="table table-bordered" id="banner-dataTable" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th>S.N.</th>
+              <th>Color </th>
+              <th>Quantity</th>
+              <th>Image</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+         
+          <tbody>
+            @foreach($selected_colors as $color) 
+                <tr>
+                    <td>{{$color->id}}</td>
+                    <td>{{$color->name}}</td>
+                   
+                  
+                    <td>{{$color->quantity}}</td>
+					 <td>{{$color->image}}</td>
+                    
+                    
+                   
+                    <td>
+                        
+                        <form method="POST" action="{{route('admin.product_variant.destroy',[$color->id])}}">
+                          @csrf 
+                          @method('delete')
+                              <button class="btn btn-danger btn-sm dltBtn" data-id={{$color->id}} style="height:30px; width:30px;border-radius:50%" data-toggle="tooltip" data-placement="bottom" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                        </form>
+                    </td>
+                    {{-- Delete Modal --}}
+                    {{-- <div class="modal fade" id="delModal{{$user->id}}" tabindex="-1" role="dialog" aria-labelledby="#delModal{{$user->id}}Label" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <h5 class="modal-title" id="#delModal{{$user->id}}Label">Delete user</h5>
+                              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                              </button>
+                            </div>
+                            <div class="modal-body">
+                              <form method="post" action="{{ route('admin.product_variant.destroy',$user->id) }}">
+                                @csrf 
+                                @method('delete')
+                                <button type="submit" class="btn btn-danger" style="margin:auto; text-align:center">Parmanent delete user</button>
+                              </form>
+                            </div>
+                          </div>
+                        </div>
+                    </div> --}}
+                </tr>  
+            @endforeach
+          </tbody>
+        </table>
+        
+                   
+  </div> <!-- col-6 / end -->
+               
+            @endif
+
+
+        </div> <!-- list-group / end -->
+    </div> <!-- row / end -->
+        </div>
+
+ 
+    <h5 class="card-header">Edit Product</h5>
+
+    <div class="card-body">
+      <form method="post" action="{{route('admin.product.update',$product->id)}}" enctype="multipart/form-data">
+        @csrf 
+        @method('PATCH')
+        <div class="form-group">
+          <label for="inputTitle" class="col-form-label">Title <span class="text-danger">*</span></label>
+          <input id="inputTitle" type="text" name="title" placeholder="Enter title"  value="{{$product->title}}" class="form-control">
+          @error('title')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="summary" class="col-form-label">Summary <span class="text-danger">*</span></label>
+          <textarea class="form-control" id="summary" name="summary">{{$product->summary}}</textarea>
+          @error('summary')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="description" class="col-form-label">Description</label>
+          <textarea class="form-control" id="description" name="description">{{$product->description}}</textarea>
+          @error('description')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+
+
+        <div class="form-group">
+          <label for="is_featured">Is Featured</label><br>
+          <input type="checkbox" name='is_featured' id='is_featured' value='1' {{(($product->is_featured)? 'checked':'')}}> Yes                        
+        </div>
+		<div class="form-group">
+          <label for="is_trending">Is Trending</label><br>
+          <input type="checkbox" name='is_trending' id='is_trending' value='1' {{(($product->is_trending)? 'checked':'')}}> Yes                        
+        </div>
+		
+		<div class="form-group">
+          <label for="inputPhoto" class="col-form-label"> Trending Photo <span class="text-danger">*</span></label>
+          <div class="input-group">
+              
+          <input type="file" id="thumbnail" class="form-control-file" type="text" name="trending_photo" value="{{old('trending_photo')}}">
+        </div>
+        <div id="holder" style="margin-top:15px;max-height:100px;"></div>
+          @error('photo')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+		
+		<div class="form-group">
+          <label for="is_playground">Is Playground</label><br>
+          <input type="checkbox" name='is_playground' id='is_playground' value='1' {{(($product->is_playground)? 'checked':'')}}> Yes                        
+        </div>
+		
+		<div class="form-group">
+          <label for="inputPhoto" class="col-form-label"> Playground Photo <span class="text-danger">*</span></label>
+          <div class="input-group">
+              
+          <input type="file" id="thumbnail" class="form-control-file" type="text" name="playground_photo" value="{{old('playground_photo')}}">
+        </div>
+        <div id="holder" style="margin-top:15px;max-height:100px;"></div>
+          @error('photo')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+		
+		
+		
+              {{-- {{$categories}} --}}
+
+        <div class="form-group">
+          <label for="cat_id">Category <span class="text-danger">*</span></label>
+          <select name="cat_id" id="cat_id" class="form-control">
+              <option value="">--Select any category--</option>
+              @foreach($categories as $key=>$cat_data)
+                  <option value='{{$cat_data->id}}' {{(($product->cat_id==$cat_data->id)? 'selected' : '')}}>{{$cat_data->title}}</option>
+              @endforeach
+          </select>
+        </div>
+        @php 
+          $sub_cat_info=DB::table('categories')->select('title')->where('id',$product->child_cat_id)->get();
+        // dd($sub_cat_info);
+
+        @endphp
+        {{-- {{$product->child_cat_id}} --}}
+        <div class="form-group {{(($product->child_cat_id)? '' : 'd-none')}}" id="child_cat_div">
+          <label for="child_cat_id">Sub Category</label>
+          <select name="child_cat_id" id="child_cat_id" class="form-control">
+              <option value="">--Select any sub category--</option>
+              
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="price" class="col-form-label">Price(NRS) <span class="text-danger">*</span></label>
+          <input id="price" type="number" name="price" placeholder="Enter price"  value="{{$product->price}}" class="form-control">
+          @error('price')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="discount" class="col-form-label">Discount(%)</label>
+          <input id="discount" type="number" name="discount" min="0" max="100" placeholder="Enter discount"  value="{{$product->discount}}" class="form-control">
+          @error('discount')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+        <div class="form-group">
+          <label for="size">Size</label>
+          <select name="size[]" class="form-control selectpicker"  multiple data-live-search="true">
+              <option value="">--Select any size--</option>
+              @foreach($items as $item)              
+                @php 
+                $data=explode(',',$item->size);
+                // dd($data);
+                @endphp
+              <option value="S"  @if( in_array( "S",$data ) ) selected @endif>Small</option>
+              <option value="M"  @if( in_array( "M",$data ) ) selected @endif>Medium</option>
+              <option value="L"  @if( in_array( "L",$data ) ) selected @endif>Large</option>
+              <option value="XL"  @if( in_array( "XL",$data ) ) selected @endif>Extra Large</option>
+              @endforeach
+          </select>
+        </div>
+        
+
+       
+
+        <div class="form-group">
+          <label for="stock">Quantity <span class="text-danger">*</span></label>
+          <input id="quantity" type="number" name="stock" min="0" placeholder="Enter quantity"  value="{{$product->stock}}" class="form-control">
+          @error('stock')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+        <div class="form-group">
+          <label for="inputPhoto" class="col-form-label">Photo <span class="text-danger">*</span></label>
+          <div class="input-group">
+              
+          <input  type="file" id="thumbnail" class="form-control-file" type="text" name="photo" value="{{$product->photo}}">
+        </div>
+        <div id="holder" style="margin-top:15px;max-height:100px;"></div>
+          @error('photo')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+        
+        <div class="form-group">
+          <label for="status" class="col-form-label">Status <span class="text-danger">*</span></label>
+          <select name="status" class="form-control">
+            <option value="active" {{(($product->status=='active')? 'selected' : '')}}>Active</option>
+            <option value="inactive" {{(($product->status=='inactive')? 'selected' : '')}}>Inactive</option>
+        </select>
+          @error('status')
+          <span class="text-danger">{{$message}}</span>
+          @enderror
+        </div>
+        <div class="form-group mb-3">
+           <button class="btn btn-success" type="submit">Update</button>
+        </div>
+      </form>
+    </div>
+</div>
+
+ <!-- container / end -->
+
+
+@endsection
+
+@push('styles')
+<link rel="stylesheet" href="{{asset('backend/summernote/summernote.min.css')}}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.css" />
+
+ <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- References: https://github.com/fancyapps/fancyBox -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+@endpush
+@push('scripts')
+<script src="/vendor/laravel-filemanager/js/stand-alone-button.js"></script>
+<script src="{{asset('backend/summernote/summernote.min.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/js/bootstrap-select.min.js"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+
+<script>
+  
+
+    $(document).ready(function() {
+    $('#summary').summernote({
+      placeholder: "Write short description.....",
+        tabsize: 2,
+        height: 150
+    });
+    });
+    $(document).ready(function() {
+      $('#description').summernote({
+        placeholder: "Write detail Description.....",
+          tabsize: 2,
+          height: 150
+      });
+    });
+</script>
+
+<script>
+  var  child_cat_id='{{$product->child_cat_id}}';
+        // alert(child_cat_id);
+        $('#cat_id').change(function(){
+            var cat_id=$(this).val();
+
+            if(cat_id !=null){
+                // ajax call
+                $.ajax({
+                    // url:"admin/category/"+cat_id+"/child",
+                    url:"{{ url('admin/category/')  }}/"+cat_id+"/child",
+                    type:"POST",
+                    data:{
+                        _token:"{{csrf_token()}}"
+                    },
+                    success:function(response){
+                        if(typeof(response)!='object'){
+                            response=$.parseJSON(response);
+                        }
+                        var html_option="<option value=''>--Select any one--</option>";
+                        if(response.status){
+                            var data=response.data;
+                            if(response.data){
+                                $('#child_cat_div').removeClass('d-none');
+                                $.each(data,function(id,title){
+                                    html_option += "<option value='"+id+"' "+(child_cat_id==id ? 'selected ' : '')+">"+title+"</option>";
+                                });
+                            }
+                            else{
+                                console.log('no response data');
+                            }
+                        }
+                        else{
+                            $('#child_cat_div').addClass('d-none');
+                        }
+                        $('#child_cat_id').html(html_option);
+
+                    }
+                });
+            }
+            else{
+
+            }
+
+        });
+        if(child_cat_id!=null){
+            $('#cat_id').change();
+        }
+</script>
+<script type="text/javascript">
+    $(document).ready(function(){
+        $(".fancybox").fancybox();
+    });
+</script>
+@endpush

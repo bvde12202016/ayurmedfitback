@@ -1,0 +1,5 @@
+ip_user|s:13:"103.206.49.36";username|s:8:"escapehi";token|s:40:"27dd1d8cdefc009637f6561c5e58e41078ebb7a0";tokengui|s:20:"cwp_369fa88d75b4f5c8";tokenuser|s:45:"7f8927473185ee78873ca49fb4dd6fea:l8Z0AZe1NrM=";general|a:18:{s:6:"status";s:2:"OK";s:6:"domain";s:15:"escapehills.com";s:5:"email";s:24:"ajeet.palawali@gmail.com";s:12:"package_name";s:11:"Silver Plan";s:10:"ip_address";s:14:"143.110.250.44";s:8:"reseller";s:0:"";s:10:"setup_date";s:19:"2021-02-25 06:09:54";s:10:"package_id";s:1:"2";s:11:"last_access";s:19:"2021-03-30 09:38:03";s:8:"cryptpwd";i:1;s:14:"domainreseller";s:0:"";s:9:"viewtheme";i:0;s:9:"bandwidth";s:3:"162";s:14:"pack_bandwidth";s:5:"50000";s:5:"quote";i:0;s:8:"hostname";s:15:"ns1.dbserver.in";s:9:"compbandw";i:0;s:7:"userpma";s:8:"escapehi";}swuser|i:1;pmauser|s:17:"1KsAEjT2xJox9t1p
+";versioncwp|s:42:"<?php
+$webpanel_version = "0.9.8.1055";
+?>";sess_pma|s:17:"1KsAEjT2xJox9t1p
+";license|i:1;myip|s:13:"103.206.49.36";
