@@ -17,6 +17,9 @@ class CreateBrandsTable extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug')->unique();
+            $table->string('image')->nullable();
+            $table->string('banner_image')->nullable();
+            $table->boolean('show_home')->default(0);
             $table->enum('status',['active','inactive'])->default('active');
             $table->timestamps();
         });

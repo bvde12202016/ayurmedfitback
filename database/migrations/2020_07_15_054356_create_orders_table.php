@@ -22,7 +22,7 @@ class CreateOrdersTable extends Migration
             $table->float('coupon')->nullable();
             $table->float('total_amount');
             $table->integer('quantity');
-            $table->enum('payment_method',['cod','paypal'])->default('cod');
+            $table->enum('payment_method',['cod','paypal','razorpay'])->default('cod');
             $table->enum('payment_status',['paid','unpaid'])->default('unpaid');
             $table->enum('status',['new','process','delivered','cancel'])->default('new');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('SET NULL');
@@ -36,6 +36,20 @@ class CreateOrdersTable extends Migration
             $table->string('post_code')->nullable();
             $table->text('address1');
             $table->text('address2')->nullable();
+            $table->string('city')->nullable();
+            $table->float('discounted_amount')->nullable();
+            $table->string('shipment_id')->nullable();
+            $table->float('total_tax')->nullable();
+            $table->float('shipping_amount')->nullable();
+            $table->float('delivery_charge')->nullable();
+            $table->string('razorpay_payment_id')->nullable();
+            $table->unsignedBigInteger('coupon_id')->nullable();
+            $table->float('coupon_percent')->nullable();
+            $table->float('height')->default(0);
+            $table->float('width')->default(0);
+            $table->float('length')->default(0);
+            $table->float('weight')->default(0);
+            $table->integer('order_suffix')->nullable();
             $table->timestamps();
         });
     }

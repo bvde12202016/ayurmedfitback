@@ -17,6 +17,7 @@ class CreateSizeVariantTable extends Migration
             $table->id();
             $table->Integer('product_id')->nullable();
             $table->string('weight')->nullable();
+            $table->string('size')->nullable();
             $table->Float('price')->nullable();
             $table->Float('sale_price')->nullable();
             $table->string('image')->nullable();

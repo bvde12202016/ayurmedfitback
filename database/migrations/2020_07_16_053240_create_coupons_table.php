@@ -17,6 +17,9 @@ class CreateCouponsTable extends Migration
             $table->id();
             $table->string('code')->unique();
             $table->enum('type',['fixed','percent'])->default('fixed');
+            $table->integer('target_type')->nullable();
+            $table->string('target_type_id')->nullable();
+            $table->decimal('min_cart_value',20,2)->nullable();
             $table->decimal('value',20,2);
             $table->enum('status',['active','inactive'])->default('inactive');
             $table->timestamps();

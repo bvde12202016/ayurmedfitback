@@ -401,58 +401,33 @@ class AdminController extends Controller
     // }
     public function export(Request $request)
     {
-$from=$request->from." 00:00:00";
+        if ($request->from && $request->to) {
+            $orders=Subscribe::whereBetween('created_at', [$request->from." 00:00:00", $request->to." 23:59:59"])->select('id','email')->get()->toArray();
+        } else {
+            $orders=Subscribe::select('id','email')->orderBy('id','DESC')->get()->toArray();
+        }
 
-        // $orders=Order::orderBy('id','DESC')->get()->toArray();
-       $orders=Subscribe::whereBetween('created_at', [$request->from." 00:00:00", $request->to." 23:59:59"])->select('id','email')->get()->toArray();
-
-$this->array_to_csv_download($orders);
+        return $this->array_to_csv_download($orders);
     }
 
 
-function array_to_csv_download($array, $filename = "subscribe.csv", $delimiter=",") {
-    // open raw memory as file so no temp files needed, you might run out of memory though
-    $f = fopen('php://memory', 'w');
-    // loop over the input array
+    function array_to_csv_download($array, $filename = "subscribe.csv", $delimiter=",") {
+        $f = fopen('php://memory', 'w');
+        $fields = array( 'id','email');
+        fputcsv($f, $fields, $delimiter);
+        foreach ($array as $line) {
+            fputcsv($f, $line, $delimiter);
+        }
+        
+        fseek($f, 0);
+        $contents = stream_get_contents($f);
+        fclose($f);
 
-// dd($array);
-$fields = array( 'id','email');
-fputcsv($f, $fields, $delimiter);
-    foreach ($array as $line) {
-     
-    //    $state=Shipping::find($line['state']);
-    //     $line['state']=$state['type'];
-     
-       fputcsv($f, $line, $delimiter);
-    //     $products=Order::getAllOrder($line['id']);
-       
-    //       foreach($products->cart_info as $key=>$cart){
-    //            //dd($cart);
-    //            $product['1']="";
-    //             $product['2']="";
-    //              $product['3']="";
-    //            $product['product']="product".($key+1);
-    //             $product['title']="title  ".Product::where('id',$cart->product_id)->first()['title'];
-    //            $product['price']="price : Rs ".$cart->price;
-    //            $product['quantity']="quantity ".$cart->quantity;
-               
-    //            $color=ColorVariant::find($cart['color']);
-    //            if($color)
-    //             $product['color']="color ".$color['color_name'];
-             
-             
-            //   fputcsv($f, $fields, $delimiter);
-          }
-    
-    // reset the file pointer to the start of the file
-    fseek($f, 0);
-    // tell the browser it's going to be a csv file
-    header('Content-Type: application/csv');
-    // tell the browser we want to save it instead of displaying it
-    header('Content-Disposition: attachment; filename="'.$filename.'";');
-    // make php send the generated csv lines to the browser
-    fpassthru($f);
-}
+        return response($contents, 200, [
+            'Content-Type' => 'application/csv',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+        ]);
+    }
 
   
 }

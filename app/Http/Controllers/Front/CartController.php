@@ -250,29 +250,31 @@ class CartController extends Controller
 	public function shippingCost(Request $request)
 	{
 		if($this->cart_total()<1000){
-		$raw=ShippingCost::where('shipping_id',$request->state)->get();
-		if(!empty($raw)){
-			$shipping = ShippingCost::where('shipping_id',$request->state)->where('weight','>',$request->cart_weight)->orderBy('weight', 'asc')->first();
-			echo $shipping->price;
-		}else{
+			$raw=ShippingCost::where('shipping_id',$request->state)->get();
+			if($raw->isNotEmpty()){
+				$shipping = ShippingCost::where('shipping_id',$request->state)->where('weight','>',$request->cart_weight)->orderBy('weight', 'asc')->first();
+				if ($shipping) {
+					return response($shipping->price);
+				}
+			}
 			$shipping=Shipping::where('id',$request->state)->first();
-			echo $shipping->price;
-		}
+			return response($shipping ? $shipping->price : 0);
 		}else{
-			echo 0;
+			return response(0);
 		}
 	}
 	public function get_shippingCost($id,$weight)
 	{
 		if($this->cart_total()<1000){
 		$raw=ShippingCost::where('shipping_id',$id)->get();
-		if(!empty($raw)){
+		if($raw->isNotEmpty()){
 			$shipping = ShippingCost::where('shipping_id',$id)->where('weight','>',$weight)->orderBy('weight', 'asc')->first();
-			return $shipping->price;
-		}else{
-			$shipping=Shipping::where('id',$id)->first();
-			return $shipping->price;
+			if ($shipping) {
+				return $shipping->price;
+			}
 		}
+		$shipping=Shipping::where('id',$id)->first();
+		return $shipping ? $shipping->price : 0;
 		}else{
 			return 0;
 		}

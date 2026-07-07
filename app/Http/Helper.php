@@ -64,21 +64,21 @@ class Helper{
     }
 
     public static function productCategoryList($option='all'){
-        if($option='all'){
+        if($option == 'all'){
             return Category::orderBy('id','DESC')->get();
         }
         return Category::has('products')->orderBy('id','DESC')->get();
     }
 
     public static function postTagList($option='all'){
-        if($option='all'){
+        if($option == 'all'){
             return PostTag::orderBy('id','desc')->get();
         }
         return PostTag::has('posts')->orderBy('id','desc')->get();
     }
 
     public static function postCategoryList($option="all"){
-        if($option='all'){
+        if($option == 'all'){
             return PostCategory::orderBy('id','DESC')->get();
         }
         return PostCategory::has('posts')->orderBy('id','DESC')->get();

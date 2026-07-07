@@ -89,7 +89,7 @@
                     </tr>
                     <tr>
                         <td>State</td>
-                        <td> : {{$shipping_state[0]}}</td>
+                        <td> : {{$shipping_state[0] ?? ''}}</td>
                     </tr>
 					<tr>
                         <td>Country</td>

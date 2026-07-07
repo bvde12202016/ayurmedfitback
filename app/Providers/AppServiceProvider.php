@@ -37,12 +37,12 @@ class AppServiceProvider extends ServiceProvider
 		view()->composer(
 		'frontend.layout.master',function($view){
 			$view->with([
-			'setting'=>Settings::first(),
-			'information'=>Information::where('company',1)->get(),
-			'help'=>Information::where('help',1)->get(),
-			'brands'=>Brand::get(),
-			'menu'=>Category::getAllParentWithChild_formenu(),
-			'diseases'=>Disease::get(),
+			'setting'     => optional(Settings::first()),
+			'information' => Information::where('company',1)->get(),
+			'help'        => Information::where('help',1)->get(),
+			'brands'      => Brand::get(),
+			'menu'        => Category::getAllParentWithChild_formenu(),
+			'diseases'    => Disease::get(),
 			]);
 		});
     }

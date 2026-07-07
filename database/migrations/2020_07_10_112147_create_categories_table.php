@@ -22,6 +22,10 @@ class CreateCategoriesTable extends Migration
             $table->string('header_photo')->nullable();
             $table->boolean('is_parent')->default(1);
 			$table->boolean('show')->default(0);
+            $table->boolean('show_home')->default(0);
+            $table->boolean('featured_home')->default(0);
+            $table->integer('sort_id')->default(0);
+            $table->string('icon')->nullable();
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->unsignedBigInteger('added_by')->nullable();
             $table->enum('status',['active','inactive'])->default('inactive');

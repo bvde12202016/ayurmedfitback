@@ -38,7 +38,10 @@ class CreateProductsTable extends Migration
 			$table->text('playground_photo')->nullable();
             $table->unsignedBigInteger('cat_id')->nullable();
             $table->unsignedBigInteger('child_cat_id')->nullable();
-			$table->unsignedBigInteger('brand_id')->nullable();
+            $table->unsignedBigInteger('brand_id')->nullable();
+            $table->string('size')->nullable();
+            $table->float('weight')->nullable();
+            $table->string('condition')->nullable();
             $table->foreign('brand_id')->references('id')->on('brands')->onDelete('SET NULL');
             $table->foreign('cat_id')->references('id')->on('categories')->onDelete('SET NULL');
             $table->foreign('child_cat_id')->references('id')->on('categories')->onDelete('SET NULL');

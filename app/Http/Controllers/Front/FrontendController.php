@@ -62,7 +62,6 @@ class FrontendController extends Controller
 			
 
 		}
-	
 
 		
         return view('frontend.index')
@@ -136,6 +135,9 @@ class FrontendController extends Controller
 			$data=array();
 		$data['sort_order']="";
 		$data['sort_price']="";
+		$data['sort_cat']="";
+		$data['sort_brand']="";
+		$data['sort_disease']="";
 		
 		$price_sort=array(
 			
@@ -182,7 +184,8 @@ class FrontendController extends Controller
 	
 		
       
-        return view('frontend.pages.products')->with('products',$products)->with('data',$data);
+        $brands = Brand::orderBy('title','ASC')->where('status','active')->get();
+        return view('frontend.pages.shop')->with('products',$products)->with('data',$data)->with('brand',$brands);
     }
       public function blog(){
         $post=Post::query();
@@ -318,14 +321,14 @@ class FrontendController extends Controller
     }
 
     public function register(){
-        return view('frontend.pages.register');
+        return view('frontend.pages.login');
     }
     public function registerSubmit(Request $request){
         // return $request->all();
 		
         $this->validate($request,[
             'name'=>'string|required|min:2',
-            'email'=>'string|required|unique:users,email',
+            'email'=>'string|required|email|unique:users,email',
             'password'=>'required|min:6|confirmed',
         ]);
         $data=$request->all();

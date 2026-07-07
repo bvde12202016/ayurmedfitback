@@ -16,6 +16,8 @@ class CreateDiseaseTable extends Migration
         Schema::create('disease', function (Blueprint $table) {
             $table->id();
             $table->string('title')->nullable();
+            $table->string('image')->nullable();
+            $table->boolean('show_home')->default(0);
             $table->boolean('status')->default(0);
             $table->timestamps();
         });

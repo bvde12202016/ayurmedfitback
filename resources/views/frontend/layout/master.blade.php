@@ -178,7 +178,8 @@
                                                                 <div class="col-lg-3 col-6">
                                                                     <img src="{{ asset('images/settings'.'/'.$setting->brand_image )}}" alt="brand Image" />
                                                                 </div>
-                                                                @else @foreach($brands as $brand)
+                                                                @else
+                                                                @foreach($brands as $brand)
                                                                 <div class="col-lg-3 col-6">
                                                                     <div class="col-megamenu">
                                                                         <ul class="list-unstyled">
@@ -188,7 +189,8 @@
                                                                     <!-- col-megamenu.// -->
                                                                 </div>
                                                                 <!-- end col-3 -->
-                                                                @endforeach @endif
+                                                                @endforeach
+                                                                @endif
                                                             </div>
                                                         </div>
                                                         <!-- dropdown-mega-menu.// -->
@@ -215,15 +217,17 @@
                                                                     <img src="{{ asset('images/settings'.'/'.$setting->brand_image )}}" alt="brand Image" />
                                                                 </div>
                                                                 @else
+                                                                @foreach($diseases as $disease)
                                                                 <div class="col-lg-3 col-6">
                                                                     <div class="col-megamenu">
                                                                         <ul class="list-unstyled">
-                                                                            <li><a href=" route('brand',$brand->slug)}}">{{$disease->title}}</a></li>
+                                                                            <li><a href="{{ route('health',$disease->id)}}">{{$disease->title}}</a></li>
                                                                         </ul>
                                                                     </div>
                                                                     <!-- col-megamenu.// -->
                                                                 </div>
                                                                 <!-- end col-3 -->
+                                                                @endforeach
                                                                 @endif
                                                             </div>
                                                         </div>
@@ -525,7 +529,8 @@
                                                                 <div class="col-lg-3 col-6">
                                                                     <img src="{{ asset('images/settings'.'/'.$setting->brand_image )}}" alt="brand Image" />
                                                                 </div>
-                                                                @else @foreach($brands as $brand)
+                                                                @else
+                                                                @foreach($brands as $brand)
                                                                 <div class="col-lg-3 col-6">
                                                                     <div class="col-megamenu">
                                                                         <ul class="list-unstyled">
@@ -535,7 +540,8 @@
                                                                     <!-- col-megamenu.// -->
                                                                 </div>
                                                                 <!-- end col-3 -->
-                                                                @endforeach @endif
+                                                                @endforeach
+                                                                @endif
                                                             </div>
                                                         </div>
                                                         <!-- dropdown-mega-menu.// -->
@@ -562,15 +568,17 @@
                                                                     <img src="{{ asset('images/settings'.'/'.$setting->brand_image )}}" alt="brand Image" />
                                                                 </div>
                                                                 @else
+                                                                @foreach($diseases as $disease)
                                                                 <div class="col-lg-3 col-6">
                                                                     <div class="col-megamenu">
                                                                         <ul class="list-unstyled">
-                                                                            <li><a href=" route('brand',$brand->slug)}}">{{$disease->title}}</a></li>
+                                                                            <li><a href="{{ route('health',$disease->id)}}">{{$disease->title}}</a></li>
                                                                         </ul>
                                                                     </div>
                                                                     <!-- col-megamenu.// -->
                                                                 </div>
                                                                 <!-- end col-3 -->
+                                                                @endforeach
                                                                 @endif
                                                             </div>
                                                         </div>

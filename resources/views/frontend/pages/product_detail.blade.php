@@ -148,7 +148,13 @@
                                     <li class="color 1" data-size-id="{{ $size->id}}" data-attr="{{ $size->image}}" data-sale-price="{{ $size->sale_price}}" data-price="{{ $size->price}}" data-weight="{{ $size->size}}">
 										<a href="javascript:void(0)"  data-attr="{{ $size->image}}" >{{ $size->size}}
 											<br>
-											<span class="variant_price">@if($size->sale_price)( &#x20b9;  {{$size->sale_price}})@else( &#x20b9;  {{$size->price}}) @endif </span>
+											<span class="variant_price">
+												@if($size->sale_price)
+													( &#x20b9;  {{$size->sale_price}})
+												@else
+													( &#x20b9;  {{$size->price}})
+												@endif
+											</span>
 										</a>
 									</li>
 								@endforeach

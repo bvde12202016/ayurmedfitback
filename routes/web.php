@@ -14,15 +14,15 @@ Route::get('/googlelogin', function () {return Socialite::driver('google') ->wit
 	['redirect' => 'https://ayurmedfit.com/login/google/callback'])->redirect();})->name('user.login');
 Route::get('/auth/callback',[App\Http\Controllers\Front\UserController::class,'auth_callback']);
 Route::get('login',[App\Http\Controllers\Auth\LoginController::class,'showLoginForm'])->name('login');
-Route::post('login',[App\Http\Controllers\Auth\LoginController::class,'login'])->name('login');
+Route::post('login',[App\Http\Controllers\Auth\LoginController::class,'login']);
 
 Route::get('user/logout',[App\Http\Controllers\Front\FrontendController::class,'logout'])->name('user.logout');
 Route::get('logout',[App\Http\Controllers\Auth\LoginController::class,'logout'])->name('logout');
-Route::post('logout',[App\Http\Controllers\Auth\LoginController::class,'logout'])->name('logout');
+Route::post('logout',[App\Http\Controllers\Auth\LoginController::class,'logout']);
 
 Route::get('user/register',[App\Http\Controllers\Front\FrontendController::class,'register'])->name('register');
 Route::post('user/register',[App\Http\Controllers\Front\FrontendController::class,'registerSubmit'])->name('register.submit');
-Route::get('extern/move',[App\User::class,'move'])->name('move');
+
 Route::post('password-reset',[App\Http\Controllers\Front\FrontendController::class,'showResetForm'])->name('password.reset');
 
 Route::get('/add-to-cart/{slug}',[App\Http\Controllers\Front\CartController::class,'addToCart'])->name('add-to-cart')->middleware('user');
@@ -50,9 +50,8 @@ Route::group(['namespace'=>'App\Http\Controllers\Admin','prefix'=>'admin', 'midd
         return view('backend.layouts.file-manager');
     })->name('file-manager');
 	
+	Route::get('/',[App\Http\Controllers\Admin\AdminController::class,'index'])->name('index');
 	Route::resources([
-		
-		'/'=>AdminController::class,
 		'banner'=> BannerController::class,
 		'product'=> ProductController::class,
 		'category'=> CategoryController::class,
@@ -184,9 +183,7 @@ Route::get('/contact/{id}',[App\Http\Controllers\Front\FrontendController::class
 Route::match(['get','post'],'/filter',[App\Http\Controllers\Front\FrontendController::class,'productFilter'])->name('shop.filter');
 Route::post('cart/order',[App\Http\Controllers\Front\OrderController::class,'store'])->name('cart.order');
 Route::get('order/pdf/{id}',[App\Http\Controllers\Front\OrderController::class,'pdf'])->name('order.pdf');
-Route::get('order',[App\Http\Controllers\Front\HomeController::class,'orderIndex'])->name('user.order.index')->middleware('user');
-Route::get('order/show/{id}',[App\Http\Controllers\Front\HomeController::class,'orderShow'])->name('order.show')->middleware('user');
-Route::delete('der/delete/{id}',[App\Http\Controllers\Front\HomeController::class,'userOrderDelete'])->name('user.order.delete')->middleware('user');
+
 Route::get('notification/{id}',[App\Http\Controllers\Front\NotificationController::class,'show'])->name('admin.notification')->middleware('user');
 Route::get('notifications',[App\Http\Controllers\Front\NotificationController::class,'index'])->name('all.notification')->middleware('user');
 Route::delete('notification/{id}',[App\Http\Controllers\Front\NotificationController::class,'delete'])->name('notification.delete')->middleware('user');

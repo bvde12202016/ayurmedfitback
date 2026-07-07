@@ -2,7 +2,7 @@
 @section('content')
 
     
-@if($category->photo)
+@if(isset($category) && $category->photo)
     <!--breadcrumbs area start-->
     <div class="breadcrumbs_area" style="
 	background: url(../images/category/{{$category->id}}/{{$category->photo}}) no-repeat 0 0;
@@ -15,10 +15,10 @@
             <div class="row">
                 <div class="col-12">
                     <div class="breadcrumb_content">
-                        <h3>{{ $category->title}}</h3>
+                        <h3>{{ $category->title ?? 'Shop'}}</h3>
                         <ul>
                             <li><a href="index.html">home</a></li>
-                            <li>{{ $category->title}}</li>
+                            <li>{{ $category->title ?? 'Shop'}}</li>
                         </ul>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
 @endif
 
 
-@if($category->banner_image)
+@if(isset($category) && $category->banner_image)
     <!--breadcrumbs area start-->
     <div class="breadcrumbs_area" style="
 	background: url(../images/brand/{{$category->id}}/{{$category->banner_image}}) no-repeat 0 0;
@@ -41,10 +41,10 @@
             <div class="row">
                 <div class="col-12">
                     <div class="breadcrumb_content">
-                        <h3>{{ $category->title}}</h3>
+                        <h3>{{ $category->title ?? 'Shop'}}</h3>
                         <ul>
                             <li><a href="{{ url('/')}}">home</a></li>
-                            <li>{{ $category->title}}</li>
+                            <li>{{ $category->title ?? 'Shop'}}</li>
                         </ul>
                     </div>
                 </div>
@@ -132,43 +132,63 @@
                      <!--shop toolbar end-->
                      <div class="row shop_wrapper">
 					
-						@if($category->products)
-						@foreach($category->products as $product)
-					
-						
-                        <div class="col-lg-3 col-md-4 col-sm-6 col-12 "> 
-						
-                            <div class="single_product">
-                                <div class="product_thumb">
-                                        <a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
-                                        <a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
-                                       </div>
-                                <div class="product_content grid_content">
-                                        <h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>
-                                        
-                                        <div class="price_box"> 
-                                            <span class="current_price">{{ number_format($product->sale_price,2)}}</span>
-                                            <span class="old_price">{{ number_format($product->price,2)}}</span>
-                                        </div>
-                                    </div>
-                                <div class="product_content list_content">
-                                    <h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>
-                                   
-                                    <div class="price_box"> 
-                                        <span class="current_price">Rs {{ number_format($product->sale_price,2)}}</span>
-                                        <span class="old_price">Rs {{ number_format($product->price,2)}}</span>
-                                    </div>
-                                    <div class="product_desc">
-                                        <p>{!! urldecode(urldecode(urldecode(htmlspecialchars_decode($product->summary))))!!}</p>
-                                    </div>
-                                    
-                                </div>
-                            </div>
-                        </div>
-					
-						
-						@endforeach
-						 @endif
+						@if(isset($category) && $category->products)
+							@foreach($category->products as $product)
+								<div class="col-lg-3 col-md-4 col-sm-6 col-12 "> 
+									<div class="single_product">
+										<div class="product_thumb">
+											<a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+											<a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+										</div>
+										<div class="product_content grid_content">
+											<h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>
+											<div class="price_box"> 
+												<span class="current_price">{{ number_format($product->sale_price,2)}}</span>
+												<span class="old_price">{{ number_format($product->price,2)}}</span>
+											</div>
+										</div>
+										<div class="product_content list_content">
+											<h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>
+											<div class="price_box"> 
+												<span class="current_price">Rs {{ number_format($product->sale_price,2)}}</span>
+												<span class="old_price">Rs {{ number_format($product->price,2)}}</span>
+											</div>
+											<div class="product_desc">
+												<p>{!! urldecode(urldecode(urldecode(htmlspecialchars_decode($product->summary))))!!}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							@endforeach
+						@elseif(isset($products))
+							@foreach($products as $product)
+								<div class="col-lg-3 col-md-4 col-sm-6 col-12 "> 
+									<div class="single_product">
+										<div class="product_thumb">
+											<a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+											<a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+										</div>
+										<div class="product_content grid_content">
+											<h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>
+											<div class="price_box"> 
+												<span class="current_price">{{ number_format($product->sale_price,2)}}</span>
+												<span class="old_price">{{ number_format($product->price,2)}}</span>
+											</div>
+										</div>
+										<div class="product_content list_content">
+											<h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>
+											<div class="price_box"> 
+												<span class="current_price">Rs {{ number_format($product->sale_price,2)}}</span>
+												<span class="old_price">Rs {{ number_format($product->price,2)}}</span>
+											</div>
+											<div class="product_desc">
+												<p>{!! urldecode(urldecode(urldecode(htmlspecialchars_decode($product->summary))))!!}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							@endforeach
+						@endif
 					
                      </div>
                    

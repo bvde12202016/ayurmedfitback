@@ -41,26 +41,23 @@ class OrderController extends Controller
     {
         $orders=Order::orderBy('id','DESC')->get()->toArray();
 		
-		$this->array_to_csv_download($orders);
+		return $this->array_to_csv_download($orders);
     }
 	
 	
 	function array_to_csv_download($array, $filename = "order.csv", $delimiter=";") {
-    // open raw memory as file so no temp files needed, you might run out of memory though
     $f = fopen('php://memory', 'w'); 
-    // loop over the input array
     foreach ($array as $line) { 
-        // generate csv lines from the inner arrays
         fputcsv($f, $line, $delimiter); 
     }
-    // reset the file pointer to the start of the file
     fseek($f, 0);
-    // tell the browser it's going to be a csv file
-    header('Content-Type: application/csv');
-    // tell the browser we want to save it instead of displaying it
-    header('Content-Disposition: attachment; filename="'.$filename.'";');
-    // make php send the generated csv lines to the browser
-    fpassthru($f);
+    $contents = stream_get_contents($f);
+    fclose($f);
+
+    return response($contents, 200, [
+        'Content-Type' => 'application/csv',
+        'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+    ]);
 }
 	
 	
@@ -511,64 +508,59 @@ class OrderController extends Controller
     }
     public function orderdownload(Request $request)
     {
-$from=$request->from." 00:00:00";
-
-        // $orders=Order::orderBy('id','DESC')->get()->toArray();
-       $orders=Order::whereBetween('created_at', [$request->from." 00:00:00", $request->to." 23:59:59"])->get()->toArray();
-
-$this->array_to_csv_downloads($orders);
-    }
-
-
-function array_to_csv_downloads($array, $filename = "order.csv", $delimiter=",") {
-    // open raw memory as file so no temp files needed, you might run out of memory though
-    $f = fopen('php://memory', 'w');
-    // loop over the input array
-
-// dd($array);
-$fields = array( 'id','order_number','user_id', 'sub
-_total', 'shipping_id', 'coupon', 'total_amount', 'quantity', 'payment_method', 'payment_status', 'shipping_id', 'status', 'first_name', 'last_name', 'email', 'phone', 'country', 'state', 'post_code', 'city', 'address1', 'address2', 'height', 'length', 'width', 'created_at', 'updated_at');
-fputcsv($f, $fields, $delimiter);
-    foreach ($array as $line) {
-        if($line['state']){
-       $state=Shipping::find($line['state']);
-        $line['shipping_id']=$state['price'];
-    }
-        if($line['coupon']){
-       $coupon=Coupon::find($line['coupon']);
-        $line['coupon']=$coupon['price'];
-    }
-       fputcsv($f, $line, $delimiter);
-              $products=Order::getAllOrder($line['id']);
-       
-       foreach($products->cart_info as $key=>$cart){
-            //dd($cart);
-            $product['1']="";
-             $product['2']="";
-              $product['3']="";
-            $product['product']="product".($key+1);
-             $product['title']="title  ".Product::where('id',$cart->product_id)->first()['title'];
-            $product['price']="price : Rs ".$cart->price;
-               $product['quantity']="quantity ".$cart->quantity;
-               
-               $size=SizeVariant::find($cart['size_id']);
-               dd($size);
-            if($color)
-             $product['size_id']="color ".$color['size_id'];
-             
-             
-              fputcsv($f, $fields, $delimiter);
-          }
+        if ($request->from && $request->to) {
+            $orders=Order::whereBetween('created_at', [$request->from." 00:00:00", $request->to." 23:59:59"])->get()->toArray();
+        } else {
+            $orders=Order::orderBy('id','DESC')->get()->toArray();
         }
-    
-    // reset the file pointer to the start of the file
-    fseek($f, 0);
-    // tell the browser it's going to be a csv file
-    header('Content-Type: application/csv');
-    // tell the browser we want to save it instead of displaying it
-    header('Content-Disposition: attachment; filename="'.$filename.'";');
-    // make php send the generated csv lines to the browser
-    fpassthru($f);
-}
 
+        return $this->array_to_csv_downloads($orders);
+    }
+
+
+    function array_to_csv_downloads($array, $filename = "order.csv", $delimiter=",") {
+        $f = fopen('php://memory', 'w');
+        $fields = array( 'id','order_number','user_id', 'sub_total', 'shipping_id', 'coupon', 'total_amount', 'quantity', 'payment_method', 'payment_status', 'shipping_id', 'status', 'first_name', 'last_name', 'email', 'phone', 'country', 'state', 'post_code', 'city', 'address1', 'address2', 'height', 'length', 'width', 'created_at', 'updated_at');
+        fputcsv($f, $fields, $delimiter);
+        foreach ($array as $line) {
+            if($line['state']){
+                $state=Shipping::find($line['state']);
+                $line['shipping_id']=$state['price'] ?? 0;
+            }
+            if($line['coupon']){
+                $coupon=Coupon::find($line['coupon']);
+                $line['coupon']=$coupon['price'] ?? 0;
+            }
+            fputcsv($f, $line, $delimiter);
+            $products=Order::getAllOrder($line['id']);
+            
+            if ($products && $products->cart_info) {
+                foreach($products->cart_info as $key=>$cart){
+                    $product = [];
+                    $product['1']="";
+                    $product['2']="";
+                    $product['3']="";
+                    $product['product']="product".($key+1);
+                    $product['title']="title  ".(Product::where('id',$cart->product_id)->first()['title'] ?? '');
+                    $product['price']="price : Rs ".$cart->price;
+                    $product['quantity']="quantity ".$cart->quantity;
+                    
+                    $size=SizeVariant::find($cart['size_id']);
+                    if($size) {
+                        $product['size_id']="size ".$size->size;
+                    }
+                    fputcsv($f, $product, $delimiter);
+                }
+            }
+        }
+        
+        fseek($f, 0);
+        $contents = stream_get_contents($f);
+        fclose($f);
+
+        return response($contents, 200, [
+            'Content-Type' => 'application/csv',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+        ]);
+    }
 }

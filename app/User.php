@@ -46,29 +46,5 @@ class User extends Authenticatable
     }
 	
 	
-	public function move(){
-		 // File::move($old_path, $new_path);
-		
-		 // unlink(public_path('at'));
-		 $DB=\DB::connection()->getDatabaseName();
-		 // dd($DB);
-		 DB::statement("SET FOREIGN_KEY_CHECKS = 0");
-			$tables = DB::select('SHOW TABLES');
-			foreach($tables as $table){
-				// dd($table);
-				$database="Tables_in_".$DB;
-				// dd($database);
-				// $download=DB::table($database)->get();
-				// dd($download);
-				// Storage::download($url);
-				Schema::drop($table->$database);
-				
-				echo 'Table '.$table->$database.' Droped. <br>';
-			}
-			DB::statement("SET FOREIGN_KEY_CHECKS = 1");
-		return back();
-		
-		
-		 
-	}
+
 }

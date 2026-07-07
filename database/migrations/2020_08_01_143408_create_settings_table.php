@@ -15,6 +15,7 @@ class CreateSettingsTable extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
+            $table->string('title')->nullable();
             $table->longText('dynamic_line')->nullable();
             $table->longText('description')->nullable();
             $table->text('short_des')->nullable();
@@ -29,6 +30,22 @@ class CreateSettingsTable extends Migration
             $table->string('address')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
+            $table->string('twitter')->nullable();
+            $table->string('facebook')->nullable();
+            $table->string('instagram')->nullable();
+            $table->string('linked_in')->nullable();
+            $table->longText('marquee')->nullable();
+            $table->string('bottom_logo')->nullable();
+            $table->string('banner_title')->nullable();
+            $table->string('banner_highlight')->nullable();
+            $table->string('banner_link')->nullable();
+            $table->string('brand_image')->nullable();
+            $table->string('health_image')->nullable();
+            $table->string('google_client_id')->nullable();
+            $table->string('google_client_secret')->nullable();
+            $table->string('google_redirect')->nullable();
+            $table->string('razorpay_secret_key')->nullable();
+            $table->string('razorpay_client_key')->nullable();
             $table->timestamps();
         });
     }

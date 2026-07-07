@@ -168,6 +168,7 @@ class OrderController extends Controller
             $order_data['payment_method']='cod';
             $order_data['payment_status']='Unpaid';
         }
+        $order_data['order_number']='ORD-'.strtoupper(\Illuminate\Support\Str::random(10));
         $status=Order::create($order_data);
         // $order->fill($order_data);
         // $status=$order->save();
@@ -183,7 +184,9 @@ class OrderController extends Controller
             'actionURL'=>route('admin.order.show',$status->id),
             'fas'=>'fa-file-alt'
         ];
-        Notification::send($users, new StatusNotification($details));
+        if ($users) {
+            Notification::send($users, new StatusNotification($details));
+        }
         if(request('payment_method')=='razorpay'){
             return redirect()->route('payment')->with(['id'=>$status->id]);
         }

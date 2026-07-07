@@ -20,6 +20,13 @@ class CreateCartsTable extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->float('price');
             $table->string('size_id',500)->nullable();
+            $table->string('size_title')->nullable();
+            $table->float('product_price')->nullable();
+            $table->float('weight')->nullable();
+            $table->string('gst_per')->nullable();
+            $table->float('tax')->nullable();
+            $table->string('hsn_code')->nullable();
+            $table->string('product_title')->nullable();
             $table->enum('status',['new','progress','delivered','cancel'])->default('new');
             $table->integer('quantity');
             $table->float('amount');

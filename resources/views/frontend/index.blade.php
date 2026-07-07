@@ -134,7 +134,7 @@
         </div> 
     </div>
  
-     @if($diseases)
+     @if($diseases && count($diseases))
   <div class="product_area color_two">
         <div class="container">
             <div class="row">

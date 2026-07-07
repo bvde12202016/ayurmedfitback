@@ -334,12 +334,9 @@ class ProductController extends Controller
         return back();
     }
 	public function getdetails(Request $request){
-		
 		$product_id = $request->product_id;
-    $product = Product::find($product_id);
-	
-    echo $product;
-		
+		$product = Product::find($product_id);
+		return response()->json($product);
 	}
 
     public function upload_products(){
