@@ -19,6 +19,7 @@
               gtag('js', new Date());
 
               gtag('config', 'G-03YVG8FHMP');
+        </script>
             <!-- Open Graph / Facebook -->
             <meta property="og:type" content="website">
             <meta property="og:url" content="https://www.ayurmedfit.com/">
@@ -33,7 +34,7 @@
             <meta property="twitter:description" content="Ayurved MedFit Online Store provides ayurvedic medicine, classical ayurvedic products, herbs, and other ayurvedic products of all leading brands online at your doorstep. online Ayurved Aushadhi Provider in India. ">
             <meta property="twitter:image" content="">
             <script type="application/ld+json">
-            {"@context": "https://schema.org/","@type": "WebSite","name": "ayurmedfit","url": "https://ayurmedfit.com/","potentialAction": {"@type": "SearchAction","target": "{search_term_string}","query-input": "required name=search_term_string"}}
+            {"@@context": "https://schema.org/","@type": "WebSite","name": "ayurmedfit","url": "https://ayurmedfit.com/","potentialAction": {"@type": "SearchAction","target": "{search_term_string}","query-input": "required name=search_term_string"}}
         </script>
 
         <!-- CSS 
@@ -109,52 +110,58 @@
                             </div>
 
                             <div id="menu" class="text-left">
-                            <ul class="navbar-nav">
-                                                    @foreach($menu as $key=>$cat_info) @if($key>2) @break @endif @if($cat_info->child_cat->count()>0)
-                                                    <li class="nav-item dropdown has-megamenu megamenu_list dropdownayur colur" id="123">
-                                                        <a class="nav-link dropdown-toggle megamenu-list dropbtna" href="#" data-bs-toggle="dropdown">{{$cat_info->title}}</a>
-                                                        <div class="dropdown-menu megamenu dropdown-contenta" id="123" role="menu">
-                                                            <div class="row g-3">
-                                                                @if($cat_info->header_photo)
-                                                                <div class="col-lg-9 col-6">
-                                                                    @foreach($cat_info->child_cat as $key=>$sub_menu) @if($key>33) @break; @endif
+                                <ul class="navbar-nav">
+                                    @foreach($menu as $key=>$cat_info)
+                                        @if($key>2)
+                                            @break
+                                        @endif
+                                        @if($cat_info->child_cat->count()>0)
+                                            <li class="nav-item dropdown has-megamenu megamenu_list dropdownayur colur" id="123">
+                                                <a class="nav-link dropdown-toggle megamenu-list dropbtna" href="#" data-bs-toggle="dropdown">{{$cat_info->title}}</a>
+                                                <div class="dropdown-menu megamenu dropdown-contenta" id="123" role="menu">
+                                                    @if($cat_info->header_photo)
+                                                        <div class="row g-3">
+                                                            <div class="col-lg-9 col-6">
+                                                                @foreach($cat_info->child_cat as $key=>$sub_menu)
+                                                                    @if($key>33)
+                                                                        @break
+                                                                    @endif
                                                                     <div class="col-lg-4 col-6">
                                                                         <div class="col-megamenu">
                                                                             <ul class="list-unstyled">
                                                                                 <li><a href="{{ route('sub-category',$sub_menu->slug)}}">{{$sub_menu->title}}</a></li>
                                                                             </ul>
                                                                         </div>
-                                                                        <!-- col-megamenu.// -->
                                                                     </div>
-                                                                    <!-- end col-3 -->
-                                                                    @endforeach
-                                                                </div>
-                                                                <!-- end col-3 -->
-                                                                <div class="col-lg-3 col-6">
-                                                                    <img src="{{ asset('images/category/menu/'.'/'.$cat_info->header_photo )}}" alt="menu Image" />
-                                                                </div>
+                                                                @endforeach
                                                             </div>
-                                                            @else
-                                                            <div class="row g-3">
-                                                                @foreach($cat_info->child_cat as $key=>$sub_menu) @if($key>44) @break @endif
+                                                            <div class="col-lg-3 col-6">
+                                                                <img src="{{ asset('images/category/menu/'.'/'.$cat_info->header_photo )}}" alt="menu Image" />
+                                                            </div>
+                                                        </div>
+                                                    @else
+                                                        <div class="row g-3">
+                                                            @foreach($cat_info->child_cat as $key=>$sub_menu)
+                                                                @if($key>44)
+                                                                    @break
+                                                                @endif
                                                                 <div class="col-lg-3 col-6">
                                                                     <div class="col-megamenu">
                                                                         <ul class="list-unstyled">
                                                                             <li><a href="{{ route('sub-category',$sub_menu->slug)}}">{{$sub_menu->title}}</a></li>
                                                                         </ul>
                                                                     </div>
-                                                                    <!-- col-megamenu.// -->
                                                                 </div>
-                                                                <!-- end col-3 -->
-                                                                @endforeach
-                                                            </div>
+                                                            @endforeach
                                                         </div>
-                                                        <!-- dropdown-mega-menu.// -->
-                                                    </li>
-                                                    @endif @else
-
-                                                    <li class="nav-item active megamenu_list"><a class="nav-link" href="{{ route('category',$cat_info->slug)}}">{{$cat_info->title}} </a></li>
-                                                    @endif @endforeach
+                                                    @endif
+                                                </div>
+                                                <!-- dropdown-mega-menu.// -->
+                                            </li>
+                                        @else
+                                            <li class="nav-item active megamenu_list"><a class="nav-link" href="{{ route('category',$cat_info->slug)}}">{{$cat_info->title}} </a></li>
+                                        @endif
+                                    @endforeach
 
                                                     <li class="nav-item dropdown dropdownshop has-megamenu megamenu_list colur">
                                                         <a class="nav-link dropdown-toggle dropbtn" href="#" data-bs-toggle="dropdown">Shop By Brand</a>
@@ -461,51 +468,57 @@
                                         <div class="container-fluid">
                                             <div class="collapse navbar-collapse" id="main_nav">
                                                 <ul class="navbar-nav">
-                                                    @foreach($menu as $key=>$cat_info) @if($key>2) @break @endif @if($cat_info->child_cat->count()>0)
-                                                    <li class="nav-item dropdown has-megamenu megamenu_list dropdownayur" id="123">
-                                                        <a class="nav-link dropdown-toggle megamenu-list dropbtna" href="#" data-bs-toggle="dropdown">{{$cat_info->title}}</a>
-                                                        <div class="dropdown-menu megamenu dropdown-contenta" id="123" role="menu">
-                                                            <div class="row g-3">
-                                                                @if($cat_info->header_photo)
-                                                                <div class="col-lg-9 col-6">
-                                                                    @foreach($cat_info->child_cat as $key=>$sub_menu) @if($key>33) @break; @endif
-                                                                    <div class="col-lg-4 col-6">
-                                                                        <div class="col-megamenu">
-                                                                            <ul class="list-unstyled">
-                                                                                <li><a href="{{ route('sub-category',$sub_menu->slug)}}">{{$sub_menu->title}}</a></li>
-                                                                            </ul>
+                                                    @foreach($menu as $key=>$cat_info)
+                                                        @if($key>2)
+                                                            @break
+                                                        @endif
+                                                        @if($cat_info->child_cat->count()>0)
+                                                            <li class="nav-item dropdown has-megamenu megamenu_list dropdownayur" id="123">
+                                                                <a class="nav-link dropdown-toggle megamenu-list dropbtna" href="#" data-bs-toggle="dropdown">{{$cat_info->title}}</a>
+                                                                <div class="dropdown-menu megamenu dropdown-contenta" id="123" role="menu">
+                                                                    @if($cat_info->header_photo)
+                                                                        <div class="row g-3">
+                                                                            <div class="col-lg-9 col-6">
+                                                                                @foreach($cat_info->child_cat as $key=>$sub_menu)
+                                                                                    @if($key>33)
+                                                                                        @break
+                                                                                    @endif
+                                                                                    <div class="col-lg-4 col-6">
+                                                                                        <div class="col-megamenu">
+                                                                                            <ul class="list-unstyled">
+                                                                                                <li><a href="{{ route('sub-category',$sub_menu->slug)}}">{{$sub_menu->title}}</a></li>
+                                                                                            </ul>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                @endforeach
+                                                                            </div>
+                                                                            <div class="col-lg-3 col-6">
+                                                                                <img src="{{ asset('images/category/menu/'.'/'.$cat_info->header_photo )}}" alt="menu Image" />
+                                                                            </div>
                                                                         </div>
-                                                                        <!-- col-megamenu.// -->
-                                                                    </div>
-                                                                    <!-- end col-3 -->
-                                                                    @endforeach
+                                                                    @else
+                                                                        <div class="row g-3">
+                                                                            @foreach($cat_info->child_cat as $key=>$sub_menu)
+                                                                                @if($key>44)
+                                                                                    @break
+                                                                                @endif
+                                                                                <div class="col-lg-3 col-6">
+                                                                                    <div class="col-megamenu">
+                                                                                        <ul class="list-unstyled">
+                                                                                            <li><a href="{{ route('sub-category',$sub_menu->slug)}}">{{$sub_menu->title}}</a></li>
+                                                                                        </ul>
+                                                                                    </div>
+                                                                                </div>
+                                                                            @endforeach
+                                                                        </div>
+                                                                    @endif
                                                                 </div>
-                                                                <!-- end col-3 -->
-                                                                <div class="col-lg-3 col-6">
-                                                                    <img src="{{ asset('images/category/menu/'.'/'.$cat_info->header_photo )}}" alt="menu Image" />
-                                                                </div>
-                                                            </div>
-                                                            @else
-                                                            <div class="row g-3">
-                                                                @foreach($cat_info->child_cat as $key=>$sub_menu) @if($key>44) @break @endif
-                                                                <div class="col-lg-3 col-6">
-                                                                    <div class="col-megamenu">
-                                                                        <ul class="list-unstyled">
-                                                                            <li><a href="{{ route('sub-category',$sub_menu->slug)}}">{{$sub_menu->title}}</a></li>
-                                                                        </ul>
-                                                                    </div>
-                                                                    <!-- col-megamenu.// -->
-                                                                </div>
-                                                                <!-- end col-3 -->
-                                                                @endforeach
-                                                            </div>
-                                                        </div>
-                                                        <!-- dropdown-mega-menu.// -->
-                                                    </li>
-                                                    @endif @else
-
-                                                    <li class="nav-item active megamenu_list"><a class="nav-link" href="{{ route('category',$cat_info->slug)}}">{{$cat_info->title}} </a></li>
-                                                    @endif @endforeach
+                                                                <!-- dropdown-mega-menu.// -->
+                                                            </li>
+                                                        @else
+                                                            <li class="nav-item active megamenu_list"><a class="nav-link" href="{{ route('category',$cat_info->slug)}}">{{$cat_info->title}} </a></li>
+                                                        @endif
+                                                    @endforeach
 
                                                     <li class="nav-item dropdown dropdownshop has-megamenu megamenu_list">
                                                         <a class="nav-link dropdown-toggle dropbtn" href="#" data-bs-toggle="dropdown">Shop By Brand</a>
