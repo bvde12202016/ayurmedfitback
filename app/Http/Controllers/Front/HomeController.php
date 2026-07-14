@@ -274,8 +274,8 @@ class HomeController extends Controller
 	
 	$orderId = 99964461; //will be shiprocket order it
     $channelID = 121; //optional
-    $email = env('SHIPROCKET_EMAIL');
-    $password = env('SHIPROCKET_PASSWORD'); 
+    $email = config('services.shiprocket.email');
+    $password = config('services.shiprocket.password'); 
 	// echo env('SHIPROCKET_PASSWORD');
     $loginShiprocketDetails =  Shiprocket::login([
         'email' => $email, 
@@ -302,8 +302,8 @@ class HomeController extends Controller
 	$response['products']=$products;
 	$orderId = 99964461; //will be shiprocket order it
     $channelID = 121; //optional
-    $email = env('SHIPROCKET_EMAIL');
-    $password = env('SHIPROCKET_PASSWORD'); 
+    $email = config('services.shiprocket.email');
+    $password = config('services.shiprocket.password'); 
 	// echo env('SHIPROCKET_PASSWORD');
     $loginShiprocketDetails =  Shiprocket::login([
         'email' => $email, 

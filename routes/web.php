@@ -8,10 +8,9 @@ Route::get('user/login',[App\Http\Controllers\Front\FrontendController::class,'l
 Route::post('user/login',[App\Http\Controllers\Front\FrontendController::class,'loginSubmit'])->name('login.submit');
 Route::get('login/{provider}',[App\Http\Controllers\Auth\LoginController::class,'redirect'])->name('login.redirect');
 Route::get('login/{provider}/callback',[App\Http\Controllers\Auth\LoginController::class,'Callback'])->name('login.callback');
-Route::get('/googlelogin', function () {return Socialite::driver('google') ->with(
-	['client_id' => '202320062437-07llahj9dftfd8mkvivceptgnddsh2o3.apps.googleusercontent.com'],
-	['client_secret' => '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'],
-	['redirect' => 'https://ayurmedfit.com/login/google/callback'])->redirect();})->name('user.login');
+Route::get('/googlelogin', function () {
+    return Socialite::driver('google')->stateless()->redirect();
+})->name('user.login');
 Route::get('/auth/callback',[App\Http\Controllers\Front\UserController::class,'auth_callback']);
 Route::get('login',[App\Http\Controllers\Auth\LoginController::class,'showLoginForm'])->name('login');
 Route::post('login',[App\Http\Controllers\Auth\LoginController::class,'login']);

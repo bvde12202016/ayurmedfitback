@@ -285,8 +285,8 @@ class OrderController extends Controller
 
                     "order_id"=> $order->order_number,
                     "order_date"=> date_format(date_create($order->created_at),"Y/m/d H:i"),
-                    "pickup_location"=> env('PICKUP_LOCATION'),
-                    "channel_id"=>env('SHIPROCKET_CHANNEL'),
+                    "pickup_location"=> config('services.shiprocket.pickup_location'),
+                    "channel_id"=> config('services.shiprocket.channel'),
                     "comment"=> "From online sale",
                     "billing_customer_name"=> $order->first_name,
                     "billing_last_name"=>$order->last_name,
@@ -314,8 +314,8 @@ class OrderController extends Controller
     //          dd(env('SHIPROCKET_EMAIL'));
                 
                     $loginShiprocketDetails =  Shiprocket::login([
-                        'email' => env('SHIPROCKET_EMAIL'), 
-                        'password' => env('SHIPROCKET_PASSWORD')
+                        'email' => config('services.shiprocket.email'), 
+                        'password' => config('services.shiprocket.password')
                     ]);
 
 

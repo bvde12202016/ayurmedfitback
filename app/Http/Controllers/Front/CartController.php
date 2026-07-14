@@ -23,8 +23,8 @@ class CartController extends Controller
     public function __construct(Product $product){
         $this->product=$product;
 		$settings=Settings::first();
-		 $this->keyId=$settings->razorpay_client_key;
-		$this->keySecret=$settings->razorpay_secret_key;
+		$this->keyId=$settings->razorpay_client_key ?? config('services.razorpay.key');
+		$this->keySecret=$settings->razorpay_secret_key ?? config('services.razorpay.secret');
     }
 	
 	

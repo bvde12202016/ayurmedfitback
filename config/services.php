@@ -32,7 +32,25 @@ return [
 	'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'), //Google API
         'client_secret' => env('GOOGLE_CLIENT_SECRET'), //Google Secret
-        'redirect' => 'https://ayurmedfit.com/auth/callback/',
-     ]
+        'redirect' => env('GOOGLE_REDIRECT_URI', 'https://ayurmedfit.com/auth/callback/'),
+     ],
+
+    'razorpay' => [
+        'key' => env('RAZORPAY_CLIENT_KEY', env('RAZORPAY_KEY')),
+        'secret' => env('RAZORPAY_CLIENT_SECRET', env('RAZORPAY_SECRET')),
+    ],
+
+    'shiprocket' => [
+        'email' => env('SHIPROCKET_EMAIL'),
+        'password' => env('SHIPROCKET_PASSWORD'),
+        'channel' => env('SHIPROCKET_CHANNEL'),
+        'pickup_location' => env('PICKUP_LOCATION', 'Kehariga'),
+    ],
+
+    'tawkto' => [
+        'property_id' => env('TAWKTO_PROPERTY_ID'),
+        'widget_id' => env('TAWKTO_WIDGET_ID'),
+        'widget_url' => env('TAWK_TO_WIDGET_URL'),
+    ],
 
 ];

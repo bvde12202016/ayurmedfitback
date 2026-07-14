@@ -196,7 +196,7 @@ $settings=DB::table('settings')->first();
 <script src="{{ asset('js/countto/jquery.countTo.js')}}"></script>
 <script src="{{ asset('js/custom.js')}}"></script>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAhQLWA1eirlraNYVtABVRhznkCfQY9pbw&amp;callback=initMap" async defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google.maps_api_key') }}&amp;callback=initMap" async defer></script>
     <!--<script>
         function initMap() {
             var map;
