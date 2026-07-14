@@ -67,12 +67,16 @@
         <!-- Main Style CSS -->
         <link rel="stylesheet" href="{{ asset('frontend/css/style.css')}}" />
 
+        <!-- Toastr CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
         <!--modernizr min js here-->
         <script src="{{ asset('frontend/js/vendor/modernizr-3.7.1.min.js')}}"></script>
 
         <!--jquery min js-->
         <script src="{{ asset('frontend/js/vendor/jquery-3.4.1.min.js')}}"></script>
     </head>
+
 
     <body>
         <!--header area start-->
@@ -630,19 +634,23 @@
         </header>
         <!--header area end-->
 
+        {{--
         @if(Session::has('success'))
         <div class="row">
             <div class="col-md-12">
                 <p class="success {{ Session::get('alert-sucess', 'alert-sucess') }} fade-message ">{{ Session::get('success') }}</p>
             </div>
         </div>
-        @endif @if(Session::has('error'))
+        @endif 
+        --}}
+        @if(Session::has('error'))
         <div class="row">
             <div class="col-md-12">
                 <p class="alert {{ Session::get('alert-danger', 'alert-danger') }} fade-message">{{ Session::get('error') }}</p>
             </div>
         </div>
-        @endif @section('content') @show
+        @endif 
+        @section('content') @show
 
         <div class="footer-logos">
             <div class="container">
@@ -834,6 +842,26 @@
         <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
         <!-- Main JS -->
         <script src="{{ asset('frontend/js/main.js')}}"></script>
+
+        <!-- Toastr JS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                toastr.options = {
+                    "closeButton": true,
+                    "progressBar": true,
+                    "positionClass": "toast-top-right",
+                    "preventDuplicates": true,
+                    "timeOut": "5000",
+                    "escapeHtml": false
+                };
+
+                @if(Session::has('success'))
+                    var successMessage = "<strong>{{ Session::get('success') }}</strong>";
+                    toastr.success(successMessage);
+                @endif
+            });
+        </script>
 
         <script>
             function trackOrder(order_id){

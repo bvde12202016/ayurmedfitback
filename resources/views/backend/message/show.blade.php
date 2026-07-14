@@ -15,7 +15,11 @@
            Phone :{{$message->phone}}
         </div>
 		@if($message->prescription)
-			<a href="{{ asset('/images/prescription/'.$message->id.'/'.$message->prescription) }}" download>Download Prescription</a>
+			@php
+				$isPublicFile = file_exists(public_path('images/prescription/'.$message->id.'/'.$message->prescription));
+				$filePath = $isPublicFile ? asset('images/prescription/'.$message->id.'/'.$message->prescription) : asset('storage/prescription/'.$message->id.'/'.$message->prescription);
+			@endphp
+			<a href="{{ $filePath }}" download class="btn btn-primary btn-sm"><i class="fa fa-download"></i> Download Prescription</a>
 		@endif
         <hr/>
   <h5 class="text-center" style="text-decoration:underline"><strong>Subject :</strong> {{$message->subject}}</h5>
