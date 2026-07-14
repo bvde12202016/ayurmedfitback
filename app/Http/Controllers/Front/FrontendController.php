@@ -40,8 +40,7 @@ class FrontendController extends Controller
 
     public function home(){
 		
-		
-		
+		  
 		$featured=Product::where('status','active')->where('is_featured',1)->orderBy('price','DESC')->limit(2)->get();
 		$brands=Brand::where('show_home', 1)->get();
 		$disease=Disease::where('show_home', 1)->get();
@@ -54,16 +53,12 @@ class FrontendController extends Controller
 		// $posts=Posts::where('status','active')->orderBy('title','DESC')->get();
         // return $category;
 		$home_categories=Category::where(['show_home'=>1,'status'=>'active'])->get();
-		$featured_categories = Category::where(['featured_home'=>1,'status'=>'active'])->get();
+		$featured_categories = Category::where(['featured_home' => 1, 'status' => 'active'])
+			->with(['products' => function($query) {
+				$query->where('status', 'active');
+			}])
+			->get();
 
-		foreach($featured_categories as $key=>$category){
-
-			$featured_categories[$key]['products']=Product::where('status','active')->get();
-			
-
-		}
-
-		
         return view('frontend.index')
                 ->with('featured',$featured)
                 ->with('posts',$posts)
@@ -113,26 +108,23 @@ class FrontendController extends Controller
     }
 
     public function products(Request $request){
-		$products=Product::where('status','active')->get();
-        foreach($products as $product)
-			{
-				$product->discount_price=($product->price-($product->price*$product->discount)/100);
-			}
-			// dd($products);
+		$query = Product::where('status','active')
+			->selectRaw('*, (price - (price * COALESCE(discount, 0) / 100)) as discount_price');
+
         if($request->sort =="price_asc"){
-			$products=$products->sortBy('discount_price');
-			
+			$query->orderBy('discount_price', 'asc');
 		} 
 		elseif($request->sort =="price_desc"){
-			$products=$products->sortByDesc('discount_price');
-			// dd($products->sortByDesc('price'));
+			$query->orderBy('discount_price', 'desc');
 		} 
 		elseif($request->sort =="featured"){
-			$products=$products->sortBy('is_featured');
-			
+			$query->orderBy('is_featured', 'desc');
+		}
+		else {
+			$query->orderBy('id', 'desc');
 		}
 		
-			$data=array();
+		$data=array();
 		$data['sort_order']="";
 		$data['sort_price']="";
 		$data['sort_cat']="";
@@ -140,49 +132,25 @@ class FrontendController extends Controller
 		$data['sort_disease']="";
 		
 		$price_sort=array(
-			
 			1=>[0,499],
 			2=>[500,999],
 			3=>[1000,2499],
 			4=>[2500,5000],
 			5=>[5000,500000]
-			);
-		
-		
-		
+		);
 		
 		if($request->sort !=null){
-			
 			$data['sort_order']=$request->sort; 
 		}
 		
 		if($request->sort_price !=null && is_numeric($request->sort_price)){
-			
-				$data['sort_price']=$request->sort_price; 
-				$products=$products->whereBetween('discount_price',$price_sort[$data['sort_price']]);
+			$data['sort_price']=$request->sort_price; 
+			$query->havingBetween('discount_price', $price_sort[$data['sort_price']]);
 		}
 		
-		
-		
-			
-		
-		
-		
-		
-	  
+		$products = $query->get();
 
-	  $recent_products=Product::where('status','active')->limit(3)->inRandomOrder()->get();
-	 
-        /* // Sort by number
-        if(!empty($_GET['show'])){
-            $products=$products->where('status','active')->paginate($_GET['show']);
-        }
-        else{
-            // $products=$products->where('status','active')->paginate(9);
-        } */
-       
-	
-		
+		$recent_products=Product::where('status','active')->limit(3)->inRandomOrder()->get();
       
         $brands = Brand::orderBy('title','ASC')->where('status','active')->get();
         return view('frontend.pages.shop')->with('products',$products)->with('data',$data)->with('brand',$brands);

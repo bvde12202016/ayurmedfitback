@@ -180,17 +180,11 @@
    <!--banner area start-->
 	
    
-   @php
-		$categories=DB::table('categories')->where('featured_home',1)->get();
-		
-	@endphp 
-   
      <!--product area start-->
-	 @foreach($categories as $category)
+	 @foreach($featured_categories as $category)
 	 @php
-		// $category = new Category();
-		$products=DB::table('products')->where('cat_id',$category->id)->get();
-	@endphp
+		$products=$category->products;
+	 @endphp
     <!--product banner area satrt-->
 	@if($products->count()>0)
     <div class="product_banner_area color_two mb-30">
