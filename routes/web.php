@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\Facades\Socialite;
+use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 
 
 Route::get('user/login',[App\Http\Controllers\Front\FrontendController::class,'login'])->name('login.form');
@@ -78,7 +79,7 @@ Route::group(['namespace'=>'App\Http\Controllers\Admin','prefix'=>'admin', 'midd
 		Route::get('coupon/gettraget/{id}',[App\Http\Controllers\Admin\CouponController::class,'getTargetid']);
 		
 		
-		Route::get('/messages/{id}',[App\Http\Controllers\Admin\MessageController::class,'index'])->name('message');
+		Route::get('/messages/{id}', [AdminMessageController::class, 'index'])->name('message');
 		Route::get('/weight/{id}', [App\Http\Controllers\Admin\ShippingController::class, 'weight'])->name('weight');
 		Route::get('/addweight/{id}', [App\Http\Controllers\Admin\ShippingController::class, 'addweight'])->name('addweight');
 		Route::get('/editweight/{id}', [App\Http\Controllers\Admin\ShippingController::class, 'editweight'])->name('editweight');
@@ -208,4 +209,12 @@ Route::get('track_order',[App\Http\Controllers\Front\HomeController::class,'trac
  Route::group(['prefix' => 'admin/laravel-filemanager', 'middleware' => ['web', 'auth']], function () {
     \UniSharp\LaravelFilemanager\Lfm::routes();
 }); 
+
+Route::get('storage/prescription/{id}/{filename}', function ($id, $filename) {
+    $path = storage_path('app/public/prescription/' . $id . '/' . $filename);
+    if (!file_exists($path)) {
+        abort(404);
+    }
+    return response()->file($path);
+});
 

@@ -24,12 +24,12 @@
 
         <tr class="@if($message->read_at) border-left-success @else bg-light border-left-warning @endif">
           <td scope="row">{{$loop->index +1}}</td>
-          <td>{{$message->name}} {{$message->read_at}}</td>
+          <td>{{$message->name}}</td>
           <td>{{$message->subject}}</td>
           <td>{{$message->created_at->format('F d, Y h:i A')}}</td>
           <td>
             <a href="{{route('admin.message.show',$message->id)}}" class="btn btn-primary btn-sm float-left mr-1" data-toggle="tooltip" title="view" data-placement="bottom">View</a>
-            <form method="POST" action="{{route('admin.message.destroy',[$message->id])}}">
+            <form method="POST" action="{{route('admin.message.destroy',[$message->id])}}" style="display:inline-block">
               @csrf 
               @method('delete')
                   <button class="btn btn-danger btn-sm dltBtn" data-id='{{$message->id}}' data-toggle="tooltip" data-placement="bottom" title="Delete">Delete</button>
@@ -40,9 +40,7 @@
         @endforeach
       </tbody>
     </table>
-    <nav class="blog-pagination justify-content-center d-flex">
-      {{$messages->links()}}
-    </nav>
+
     @else
       <h2>Messages Empty!</h2>
     @endif
@@ -53,9 +51,7 @@
   <link href="{{asset('backend/vendor/datatables/dataTables.bootstrap4.min.css')}}" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css" />
   <style>
-      div.dataTables_wrapper div.dataTables_paginate{
-          display: none;
-      }
+
       .zoom {
         transition: transform .2s; /* Animation */
       }
@@ -73,21 +69,26 @@
   <!-- Page level custom scripts -->
   <script src="{{asset('backend/js/demo/datatables-demo.js')}}"></script>
   <script>
-      
-      $('#message-dataTable').DataTable( {
-            "columnDefs":[
-                {
-                    "orderable":false,
-                    "targets":[4]
-                }
-            ]
-        } );
+      $(document).ready(function() {
+          if ($.fn.DataTable) {
+              $('#message-dataTable').DataTable({
+                  "columnDefs":[
+                      {
+                          "orderable":false,
+                          "targets":[4]
+                      }
+                  ]
+              });
+          } else {
+              console.error("DataTable plugin is not loaded.");
+          }
+      });
 
-        // Sweet alert
+      // Sweet alert
 
-        function deleteData(id){
-            
-        }
+      function deleteData(id){
+          
+      }
   </script>
   <script>
     $(document).ready(function(){

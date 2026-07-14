@@ -14,27 +14,18 @@ class MessageController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index($id){
-        $messages=Message::where('breadcrum_id',$id)->paginate(20);
-		
-		if($id==1){
-			$breadcrum="Reading Books";
-			
-			
-		}
-		elseif($id==2){
-			$breadcrum="Free Consultation";
-			
-		}
-		elseif($id==3){
-			$breadcrum="Bulk Enquiry";
-			
-		}
-		elseif($id==4){
-			$breadcrum="Contact Us";
-			
-		}
-		// dd($data);
-        return view('backend.message.index')->with('messages',$messages)->with('breadcrum',$breadcrum);
+        $messages = Message::where('breadcrum_id', $id)->orderBy('id', 'DESC')->get();
+        
+        $breadcrums = [
+            1 => "Reading Books",
+            2 => "Free Consultation",
+            3 => "Bulk Enquiry",
+            4 => "Contact Us",
+        ];
+        
+        $breadcrum = $breadcrums[$id] ?? 'Messages';
+        
+        return view('backend.message.index', compact('messages', 'breadcrum'));
     }
     public function messageFive()
     {
