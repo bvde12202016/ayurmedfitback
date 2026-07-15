@@ -440,7 +440,7 @@ class CartController extends Controller
             $cart->quantity = $request->qty;
 			$abc=$cart->save();
 		}
-		//request()->session()->flash('success','Product successfully added to cart.');
+		request()->session()->flash('success','Product successfully added to cart.');
         return back(); 
 	}
     public function addToCart(Request $request){

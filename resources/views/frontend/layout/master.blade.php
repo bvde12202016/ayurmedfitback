@@ -737,7 +737,7 @@
                                 <div class="subscribe_form">
                                     <form id="subscribeForm" class="mc-form footer-newsletter">
                                         @CSRF
-                                        <input id="email" type="email" autocomplete="off" placeholder="Enter you email" required />
+                                        <input id="email" name="email" type="email" autocomplete="off" placeholder="Enter you email" required />
                                         <button id="mc-submit" type="submit">Subscribe</button>
                                     </form>
                                     <!-- mailchimp-alerts Start -->
@@ -951,26 +951,53 @@
             });
         </script>
         <script type="text/javascript">
-            $("#subscribeForm").on("submit", function (event) {
-                event.preventDefault();
-
-                let email = $("#email").val();
-
-                console.log(email);
-
-                $.ajax({
-                    url: "{{ route('subscribe')}}",
-                    type: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-
-                        email: email,
+            $(document).ready(function() {
+                $("#subscribeForm").validate({
+                    rules: {
+                        email: {
+                            required: true,
+                            email: true
+                        }
                     },
-                    success: function (response) {
-                        $("#subscribeForm").trigger("reset");
-                        alert("Successfully Subscribed!");
-                        console.log(response);
+                    messages: {
+                        email: {
+                            required: "Please enter your email address.",
+                            email: "Please enter a valid email address."
+                        }
                     },
+                    errorPlacement: function(error, element) {
+                        // Do not append error inline to avoid breaking the UI layout
+                    },
+                    invalidHandler: function(event, validator) {
+                        var errors = validator.numberOfInvalids();
+                        if (errors) {
+                            var message = validator.errorList[0].message;
+                            toastr.error(message);
+                        }
+                    },
+                    submitHandler: function(form, event) {
+                        event.preventDefault();
+                        let email = $("#email").val();
+                        $.ajax({
+                            url: "{{ route('subscribe')}}",
+                            type: "POST",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                email: email,
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    $("#subscribeForm").trigger("reset");
+                                    toastr.success(response.success);
+                                } else if (response.error) {
+                                    toastr.error(response.error);
+                                }
+                            },
+                            error: function() {
+                                toastr.error("Please try again!");
+                            }
+                        });
+                    }
                 });
             });
         </script>

@@ -775,22 +775,26 @@ class FrontendController extends Controller
 		
 	}
 	 public function subscribe(Request $request){
-               /* $this->validate($request,[
-					'email'=>'string|required|email',
-				]); */
-				 $data=$request->all();
-				 $subscribe=Subscribe::create($data);
-				if($subscribe){
-					return response()->json(['success'=>'Successfully Subscribed!']);
+        $validator = \Validator::make($request->all(), [
+            'email' => 'required|email|unique:subscribe,email',
+        ], [
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'email.unique' => 'This email address is already subscribed.',
+        ]);
 
-					/* request()->session()->flash('success','Successfully Subscribed!');
-					return back(); */
-				}
-				else{
-					return response()->json(['error'=>'Please try again!']);
-					/* request()->session()->flash('error','Please try again!');
-					return back(); */
-				}
+        if ($validator->fails()) {
+            return response()->json(['error' => $validator->errors()->first('email')]);
+        }
+
+        $data=$request->all();
+        $subscribe=Subscribe::create($data);
+        if($subscribe){
+            return response()->json(['success'=>'Successfully Subscribed!']);
+        }
+        else{
+            return response()->json(['error'=>'Please try again!']);
+        }
     }
     
 }
