@@ -266,7 +266,22 @@ class FrontendController extends Controller
         return view('frontend.pages.login');
     }
     public function loginSubmit(Request $request){
-		
+        $validator = \Validator::make($request->all(), [
+            'email' => 'required|email',
+            'password' => 'required|min:6',
+        ], [
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'password.required' => 'Please enter your password.',
+            'password.min' => 'Password must be at least 6 characters long.',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator, 'login')
+                ->withInput();
+        }
+
         $data= $request->all();
 		// dd( $data);
         if(Auth::attempt(['email' => $data['email'], 'password' => $data['password'],'status'=>'active'])){
@@ -276,7 +291,9 @@ class FrontendController extends Controller
         }
         else{
             request()->session()->flash('error','Invalid email and password pleas try again!');
-            return redirect()->back();
+            return redirect()->back()
+                ->withErrors(['email' => 'Invalid email and password pleas try again!'], 'login')
+                ->withInput();
         }
     }
 
@@ -294,11 +311,26 @@ class FrontendController extends Controller
     public function registerSubmit(Request $request){
         // return $request->all();
 		
-        $this->validate($request,[
+        $validator = \Validator::make($request->all(), [
             'name'=>'string|required|min:2',
             'email'=>'string|required|email|unique:users,email',
             'password'=>'required|min:6|confirmed',
+        ], [
+            'name.required' => 'Please enter your name.',
+            'name.min' => 'Your name must consist of at least 2 characters.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'email.unique' => 'This email address is already registered.',
+            'password.required' => 'Please enter your password.',
+            'password.min' => 'Password must be at least 6 characters long.',
+            'password.confirmed' => 'Passwords do not match.',
         ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator, 'register')
+                ->withInput();
+        }
         $data=$request->all();
         // dd($data);
         $check=$this->create($data);

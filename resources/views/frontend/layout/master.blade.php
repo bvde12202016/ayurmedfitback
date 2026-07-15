@@ -643,13 +643,13 @@
         </div>
         @endif 
         --}}
-        @if(Session::has('error'))
+        {{-- @if(Session::has('error'))
         <div class="row">
             <div class="col-md-12">
                 <p class="alert {{ Session::get('alert-danger', 'alert-danger') }} fade-message">{{ Session::get('error') }}</p>
             </div>
         </div>
-        @endif 
+        @endif  --}}
         @section('content') @show
 
         <div class="footer-logos">
@@ -859,6 +859,17 @@
                 @if(Session::has('success'))
                     var successMessage = "<strong>{{ Session::get('success') }}</strong>";
                     toastr.success(successMessage);
+                @endif
+
+                @if(Session::has('error'))
+                    var errorMessage = "<strong>{{ Session::get('error') }}</strong>";
+                    toastr.error(errorMessage);
+                @endif
+
+                @if($errors->any())     
+                    @foreach($errors->all() as $error)
+                        toastr.error("<strong>{{ $error }}</strong>");
+                    @endforeach
                 @endif
             });
         </script>
