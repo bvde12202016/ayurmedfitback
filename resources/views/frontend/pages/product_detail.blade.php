@@ -75,7 +75,7 @@
                     <div class="product-details-tab">
                         <div id="img-1" class="zoomWrapper single-zoom">
                             <a href="#">
-                                <img id="zoom1" src="{{ asset('images/product/'.'/'.$product->id.'/'.$product->photo)}}" data-zoom-image="{{ asset('images/product/'.'/'.$product->id.'/'.$product->photo)}}" alt="big-1">
+                                <img id="zoom1" src="{{ $product->photo_url }}" data-zoom-image="{{ $product->photo_url }}" alt="big-1">
                             </a>
                         </div>
 						@php
@@ -84,8 +84,8 @@
                         <div class="single-zoom-thumb">
                             <ul class="s-tab-zoom owl-carousel single-product-active" id="gallery_01">
                                 <li id="thumb_xyz" >
-                                    <a href="#" id="thumb_xyz"  class="elevatezoom-gallery active" data-update="" data-image="{{ asset('images/product/'.'/'.$product->id.'/'.$product->photo)}}" data-zoom-image="{{ asset('images/product/'.'/'.$product->id.'/'.$product->photo)}}">
-                                        <img id="thumb_xyz" src="{{ asset('images/product/'.'/'.$product->id.'/'.$product->photo)}}" alt="zo-th-1"/>
+                                    <a href="#" id="thumb_xyz"  class="elevatezoom-gallery active" data-update="" data-image="{{ $product->photo_url }}" data-zoom-image="{{ $product->photo_url }}">
+                                        <img id="thumb_xyz" src="{{ $product->photo_url }}" alt="zo-th-1"/>
                                     </a>
 
                                 </li> 
@@ -388,8 +388,8 @@
 								<article class="single_product">
 									<figure>
 										<div class="product_thumb">
-											<a class="primary_img" href="{{ route('product-detail',$related_product->slug)}}"><img src="{{ asset('images/product/'.'/'.$related_product->id.'/'.$related_product->photo)}}" alt=""></a>
-											<a class="secondary_img" href="{{ route('product-detail',$related_product->slug)}}"><img src="{{ asset('images/product/'.'/'.$related_product->id.'/'.$related_product->photo)}}" alt=""></a>
+											<a class="primary_img" href="{{ route('product-detail',$related_product->slug)}}"><img src="{{ $related_product->photo_url }}" alt=""></a>
+											<a class="secondary_img" href="{{ route('product-detail',$related_product->slug)}}"><img src="{{ $related_product->photo_url }}" alt=""></a>
 											
 										</div>
 					

@@ -219,8 +219,8 @@
                             <article class="single_product">
                                 <figure>
                                     <div class="product_thumb">
-                                        <a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
-                                        <a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+                                        <a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
+                                        <a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
                                         
                                     </div>
                                     <figcaption class="product_content">

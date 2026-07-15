@@ -35,6 +35,14 @@ class Product extends Model
         return 0;
     }
 
+    public function getPhotoUrlAttribute()
+    {
+        if (!empty($this->photo) && file_exists(public_path('images/product/' . $this->id . '/' . $this->photo))) {
+            return asset('images/product/' . $this->id . '/' . $this->photo);
+        }
+        return asset('images/default/default.png');
+    }
+
     public function carts(){
         return $this->hasMany(Cart::class)->whereNotNull('order_id');
     }

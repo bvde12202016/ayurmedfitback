@@ -53,7 +53,7 @@
 								
                                 <tr>
                                    <td class="product_remove"><a href="{{ route('cart-delete',$data->id)}}"><i class="fa fa-trash-o"></i></a></td>
-                                    <td class="product_thumb"><a href="{{ route('product-detail',$data->product['slug'])}}"><img src="{{ asset('images/product/'.'/'.$data->product['id'].'/'. $data->product['photo'])}} " alt=""></a></td>
+                                    <td class="product_thumb"><a href="{{ route('product-detail',$data->product['slug'])}}"><img src="{{ $data->product ? $data->product->photo_url : asset('images/default/default.png') }} " alt=""></a></td>
                                     <td class="product_name"><a href="{{ route('product-detail',$data->product['slug'])}}">{{$data->product['title']}}
 									@php
 										$size=App\Models\SizeVariant::find($data->size_id);

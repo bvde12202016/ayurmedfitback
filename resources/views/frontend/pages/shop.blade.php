@@ -137,8 +137,8 @@
 								<div class="col-lg-3 col-md-4 col-sm-6 col-12 "> 
 									<div class="single_product">
 										<div class="product_thumb">
-											<a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
-											<a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+											<a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
+											<a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
 										</div>
 										<div class="product_content grid_content">
 											<h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>
@@ -165,8 +165,8 @@
 								<div class="col-lg-3 col-md-4 col-sm-6 col-12 "> 
 									<div class="single_product">
 										<div class="product_thumb">
-											<a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
-											<a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+											<a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
+											<a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
 										</div>
 										<div class="product_content grid_content">
 											<h4 class="product_name"><a href="product-details.html">{{$product->title}}</a></h4>

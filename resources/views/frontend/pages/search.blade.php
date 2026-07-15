@@ -102,8 +102,8 @@
                <div class="col-md-4 col-6 col-sm-6 col-lg-3 ">
                   <div class="single_product">
                      <div class="product_thumb">
-                        <a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
-                        <a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ asset('images/product'.'/'.$product->id.'/'.$product->photo)}}" alt=""></a>
+                        <a class="primary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
+                        <a class="secondary_img" href="{{ route('product-detail',$product->slug)}}"><img src="{{ $product->photo_url }}" alt=""></a>
                      </div>
                      <div class="product_content grid_content">
                         <h4 class="product_name"><a href="{{ route('product-detail',$product->slug)}}">{{$product->title}}</a></h4>

@@ -393,9 +393,9 @@
                                                 @if(Helper::getAllProductFromCart()) @foreach(Helper::getAllProductFromCart() as $key=>$data)
 
                                                 <div class="cart_item">
-                                                    <div class="cart_img">
-                                                        <a href="{{ route('product-detail',$data->product['slug'])}}"> <img src="{{ asset('images/product/'.'/'.$data->product['id'].'/'. $data->product['photo'])}} " alt="" /></a>
-                                                    </div>
+                                                     <div class="cart_img">
+                                                         <a href="{{ route('product-detail',$data->product['slug'])}}"> <img src="{{ $data->product ? $data->product->photo_url : asset('images/default/default.png') }} " alt="" /></a>
+                                                     </div>
                                                     <div class="cart_info">
                                                         <a href="{{ route('product-detail',$data->product['slug'])}}">
                                                             {{$data->product['title']}} @php $size=App\Models\SizeVariant::find($data->size_id); @endphp @if($data->size_id == NULL) {{ $data->product['size']}} @else {{ $size->weight}} @endif

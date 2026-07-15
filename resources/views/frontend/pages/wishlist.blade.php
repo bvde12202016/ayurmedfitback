@@ -48,7 +48,7 @@
 									@if($list['product'] != NULL)
                                         <tr>
                                            
-                                            <td class="product_thumb"><a href="{{ route('product-detail',$list['product']->slug)}}"><img src="{{ asset('images/product'.'/'.$list['product']->id.'/'.$list['product']->photo)}}" alt=""></a></td>
+                                            <td class="product_thumb"><a href="{{ route('product-detail',$list['product']->slug)}}"><img src="{{ $list['product'] ? $list['product']->photo_url : asset('images/default/default.png') }}" alt=""></a></td>
                                             <td class="product_name"><a href="{{ route('product-detail',$list['product']->slug)}}">{{ $list['product']->title}}</a></td>
 												@if($list['product']->sale_price !=0 && $list['product']->sale_price !=NULL)
 												<td class="product-price">Rs {{ $list['product']->sale_price}}</td>
